@@ -1,0 +1,931 @@
+<!--
+  TTDF — Tailwind CSS Prototype
+  Only headings made more stylistic (fonts + CSS). No structural changes.
+-->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TTDF — Tripura Tourism Development Forum</title>
+  <meta name="description" content="Tripura Tourism Development Forum — TTDF" />
+
+  <!-- Fonts: Playfair Display (headings) + Poppins (body) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ttdf-maroon: #7a1f2e;
+      --ttdf-green: #116648;
+      --ttdf-gold: #c99a3b;
+      --ttdf-teal: #0ea5a4;
+    }
+
+    /* Body / base */
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---------- HEADING STYLES (ONLY VISUAL — no structural changes) ---------- */
+
+    /* Hero H2 (big display with elegant gradient) */
+    section.relative h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      /* gradient text */
+      background: linear-gradient(90deg, rgb(238, 237, 236) 0%, rgb(228, 197, 71) 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Section headings (h3) - decorative underline + small-caps feel */
+    h3,
+    .section-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      text-transform: none;
+      /* preserve case but create small-caps feel via letter-spacing */
+      letter-spacing: 0.02em;
+      position: relative;
+      padding-bottom: 0.6rem;
+      color: #1f2937;
+      /* slate-800 */
+    }
+
+    /* decorative underline using pseudo element */
+    h3::after,
+    .section-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 56px;
+      height: 6px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(122, 31, 46, 0.95), rgba(201, 154, 59, 0.95));
+      opacity: 0.95;
+      transform: translateY(6px);
+      box-shadow: 0 6px 16px rgba(122, 31, 46, 0.08);
+    }
+
+    /* H4 styling (sub-headings inside cards/sections) */
+    h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      color: #111827;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    /* small headings (h5/h6) */
+    h5,
+    h6 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Slightly larger nav title style (keeps existing sizes but elevates look) */
+    header h1,
+    footer h5 {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* subtle decorative accent for tab buttons (keeps their classes) */
+    #tabs .tab.active {
+      box-shadow: inset 0 -4px 0 0 rgba(122, 31, 46, 0.12);
+      border-bottom-color: var(--ttdf-maroon);
+    }
+
+    /* keep existing button focus and image zoom rules */
+    .ttdf-btn:focus {
+      outline: none;
+      box-shadow: 0 0 0 6px rgba(122, 31, 46, 0.12);
+      border-radius: .5rem;
+    }
+
+    .ttdf-pill:focus {
+      outline: none;
+      box-shadow: 0 0 0 6px rgba(14, 165, 164, 0.12);
+    }
+
+    .img-zoom {
+      transition: transform .35s ease;
+    }
+
+    .img-zoom:hover {
+      transform: scale(1.03);
+    }
+
+    /* Keep hero text responsive tuning (no structure change) */
+    @media (min-width: 1024px) {
+      section.relative h2 {
+        font-size: 3.25rem;
+      }
+
+      /* md:text-5xl ~ tweak for Playfair weight */
+    }
+  </style>
+</head>
+
+<body class="antialiased text-gray-800 bg-gradient-to-b from-gray-50 to-white">
+
+  <!-- TOP MICRO-NAV (responsive scroll) -->
+  <div class="bg-white/90 backdrop-blur-sm border-b sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
+      <div class="flex items-center justify-between h-10 text-sm">
+        <!-- left: scrollable quick links -->
+        <div class="flex-1 overflow-x-auto">
+          <nav class="flex items-center gap-3 text-slate-600 whitespace-nowrap px-1 sm:px-0">
+            <a href="#" class="hover:underline px-2 py-1 flex-shrink-0">Visit India</a>
+            <a href="#" class="hover:underline px-2 py-1 flex-shrink-0">Visit Tripura</a>
+            <a href="#" class="hover:underline px-2 py-1 flex-shrink-0">Ministry of Tourism</a>
+            <a href="#" class="hover:underline px-2 py-1 flex-shrink-0">Tripura Tourism</a>
+          </nav>
+        </div>
+
+        <!-- right: auth / ctas -->
+        <div class="hidden sm:flex items-center gap-3 ml-4">
+          <a href="#" class="text-[var(--ttdf-maroon)] hover:underline px-2">Downloads</a>
+          <a href="#" class="px-3 py-1 border rounded-md hover:bg-gray-50">Sign In</a>
+
+          <!-- IMPORTANT CTA: Become a Member - improved -->
+          <a href="#become-member"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold shadow-lg ttdf-pill"
+            style="background: linear-gradient(90deg,var(--ttdf-maroon), #a42a36); color:#fff;"
+            aria-label="Become a Member">
+            <!-- subtle badge icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="opacity-90"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                fill="white" />
+            </svg>
+            <span>Become a Member</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER / NAV -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-5">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--ttdf-maroon)] to-[var(--ttdf-gold)] flex items-center justify-center text-white font-bold">
+              PG</div>
+            <div class="hidden sm:block">
+              <h1 class="text-xl font-semibold leading-tight">TTDF</h1>
+              <p class="text-xs text-gray-500">Tripura Tourism Development Forum</p>
+            </div>
+          </div>
+
+          <!-- Desktop Menu -->
+          <nav class="hidden lg:flex items-center gap-3 ml-8">
+            <a href="#" class="px-3 py-2 rounded-md hover:text-[var(--ttdf-maroon)]">Home</a>
+            <a href="#about" class="px-3 py-2 rounded-md hover:text-[var(--ttdf-maroon)]">About Us</a>
+            <a href="#message-board" class="px-3 py-2 rounded-md hover:text-[var(--ttdf-maroon)]">Message Board</a>
+            <a href="#members" class="px-3 py-2 rounded-md hover:text-[var(--ttdf-maroon)]">Members</a>
+            <a href="#events" class="px-3 py-2 rounded-md hover:text-[var(--ttdf-maroon)]">Events</a>
+            <a href="#media" class="px-3 py-2 rounded-md hover:text-[var(--ttdf-maroon)]">Media</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#" class="text-sm text-gray-600 hover:underline hidden md:inline">TTDF Connect</a>
+
+          <!-- Primary PayNow button - attractive -->
+          <a href="#"
+            class="relative group inline-flex items-center gap-3 px-5 py-2 rounded-full font-semibold shadow-xl"
+            style="background: linear-gradient(90deg,var(--ttdf-green), #0bb36f); color:white;" aria-label="Pay Now">
+            <!-- pulse accent (subtle) -->
+            <span class="absolute -left-3 -top-2 w-3 h-3 rounded-full bg-white opacity-30 blur-md"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" class="opacity-95" xmlns="http://www.w3.org/2000/svg"
+              fill="none">
+              <path d="M12 1v22" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M17 5H7a3 3 0 000 6h10" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+            <span>Pay Now</span>
+          </a>
+
+          <!-- Mobile menu button -->
+          <button id="mobileMenuBtn"
+            class="lg:hidden p-2 rounded-md border focus:ring-2 focus:ring-offset-2 focus:ring-[var(--ttdf-teal)]"
+            aria-expanded="false" aria-controls="mobileMenu">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE OFFCANVAS -->
+    <div id="mobileMenu"
+      class="fixed inset-0 z-40 transform translate-y-full transition-transform duration-300 lg:hidden pointer-events-none">
+      <div id="mobileMenuBackdrop" class="absolute inset-0 bg-black/40"></div>
+      <div class="absolute right-0 top-0 h-full w-80 bg-white shadow-xl p-6 pointer-events-auto overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[var(--ttdf-maroon)] text-white flex items-center justify-center">PG
+            </div>
+            <div>
+              <div class="font-semibold">TTDF</div>
+              <div class="text-xs text-gray-500">Tripura Tourism</div>
+            </div>
+          </div>
+          <button id="mobileClose" class="p-2 rounded-md border">✕</button>
+        </div>
+
+        <nav class="mt-6 space-y-2">
+          <a class="block py-2 px-3 rounded-md hover:bg-gray-100" href="#">Home</a>
+          <a class="block py-2 px-3 rounded-md hover:bg-gray-100" href="#about">About Us</a>
+          <a class="block py-2 px-3 rounded-md hover:bg-gray-100" href="#message-board">Message Board</a>
+          <a class="block py-2 px-3 rounded-md hover:bg-gray-100" href="#members">Members</a>
+          <a class="block py-2 px-3 rounded-md hover:bg-gray-100" href="#events">Events</a>
+          <a class="block py-2 px-3 rounded-md hover:bg-gray-100" href="#media">Media</a>
+        </nav>
+
+        <div class="mt-6 space-y-3">
+          <a class="block w-full text-center py-2 bg-[var(--ttdf-maroon)] text-white rounded-md shadow" href="#">Become
+            a Member</a>
+          <a class="block w-full text-center py-2 border rounded-md" href="#">Sign In</a>
+          <a class="block w-full text-center py-2 bg-[var(--ttdf-gold)] text-white rounded-md" href="#">Pay Now</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute inset-0 bg-[url('public/assets/2.jpg')] bg-cover bg-center filter brightness-70">
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="text-white bg-gray-500 bg-opacity-50 p-6 rounded-lg shadow-lg font-bold">
+          <h2 class="text-4xl md:text-5xl font-extrabold leading-tight drop-shadow">Tripura Tourism Development Forum
+          </h2>
+          <p class="mt-4 max-w-lg text-lg font-bold">Uniting stakeholders, empowering communities, and showcasing Tripura’s beauty
+            to the world.</p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <!-- Primary: Become a Member (strong visual hierarchy) -->
+            <a href="#become-member"
+              class="inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold shadow-xl transform transition hover:-translate-y-0.5"
+              style="background: linear-gradient(90deg,var(--ttdf-gold), var(--ttdf-teal)); color:white;"
+              aria-label="Become a Member - Primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" class="opacity-95" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                  fill="white" />
+              </svg>
+              <span>Become a Member</span>
+            </a>
+
+            <!-- Secondary: Learn More -->
+            <a href="#about"
+              class="inline-flex items-center gap-2 px-5 py-3 bg-white text-[var(--ttdf-maroon)] rounded-full font-medium shadow-sm hover:shadow-md transition"
+              aria-label="Learn more about TTDF">
+              Learn More
+            </a>
+
+            <!-- Tertiary: Upcoming Events -->
+            <a href="#events"
+              class="inline-flex items-center gap-2 px-4 py-2 border border-white/30 text-white rounded-md">
+              Upcoming Events
+            </a>
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 gap-3 text-sm opacity-95">
+            <div class="p-3 rounded-lg bg-white/10 backdrop-blur-sm">Events &amp; FAM Tours</div>
+            <div class="p-3 rounded-lg bg-white/10 backdrop-blur-sm">Membership &amp; Benefits</div>
+            <div class="p-3 rounded-lg bg-white/10 backdrop-blur-sm">Policy &amp; Guidelines</div>
+            <div class="p-3 rounded-lg bg-white/10 backdrop-blur-sm">Media &amp; Gallery</div>
+          </div>
+        </div>
+
+        <!-- CTA card -->
+        <div>
+          <div class="bg-white rounded-xl p-6 shadow-2xl">
+            <h3 class="text-[var(--ttdf-maroon)] font-semibold">Get Started</h3>
+            <p class="text-sm text-gray-600 mt-2">Apply for membership, track application, or login to access your
+              member dashboard.</p>
+
+            <div class="mt-4 space-y-3">
+              <a href="#membership-flow" class="block w-full text-center py-2 border rounded-md hover:bg-gray-50">Apply
+                Now</a>
+              <a href="#members-area"
+                class="block w-full text-center py-2 bg-[var(--ttdf-maroon)] text-white rounded-md">Member Login</a>
+              <a href="#downloads"
+                class="block w-full text-center py-2 bg-[var(--ttdf-green)] text-white rounded-md">Downloads &amp;
+                Forms</a>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg bg-gradient-to-br from-white to-gray-50 text-center">
+                <div class="text-2xl font-bold text-[var(--ttdf-maroon)]">120+</div>
+                <div class="text-xs text-gray-500">Members</div>
+              </div>
+              <div class="p-3 rounded-lg bg-gradient-to-br from-white to-gray-50 text-center">
+                <div class="text-2xl font-bold text-[var(--ttdf-green)]">24</div>
+                <div class="text-xs text-gray-500">Events this year</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- MAIN: About / Tabs / Message Board / Membership flow / Members / Media -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-24">
+    <!--media and tabs-->
+    <!-- ===== REPLACE THE EXISTING MEDIA SECTION WITH THIS ===== -->
+    <section id="media" class="mt-8 bg-white rounded-xl p-6 shadow-sm overflow-hidden">
+      <h3 class="text-lg font-semibold">Media &amp; Showcasing</h3>
+
+      <!-- scrolling wrapper -->
+      <div class="mt-4 relative overflow-hidden">
+        <!-- viewport that allows pointer interactions -->
+        <div class="media-viewport relative">
+          <!-- track holds items (duplicated set for seamless loop) -->
+          <div class="media-track flex gap-4" aria-hidden="false" tabindex="0">
+
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/1.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/2.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/3.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/4.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/5.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/6.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/7.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/8.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/9.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/10.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/11.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/12.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/13.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden group min-w-[220px] flex-shrink-0">
+              <img class="w-full h-40 object-cover img-zoom" src="public/assets/14.jpg" alt="photo duplicate" />
+              <div class="p-3 text-sm"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADD THESE STYLES TO YOUR <style> TAG ===== -->
+    <style>
+      /* container that masks overflow */
+      .media-viewport {
+        overflow: hidden;
+      }
+
+      /* track with continuous left scroll animation */
+      .media-track {
+        display: flex;
+        width: max-content;
+        align-items: stretch;
+        gap: 1rem;
+        /* we'll animate translateX from 0 to -50% of its full width to create a loop effect */
+        animation: media-scroll 28s linear infinite;
+      }
+
+      /* animation: move full duplicated width leftwards */
+      @keyframes media-scroll {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+
+        /* duplicates make -50% seamless */
+      }
+
+      /* pause animation when user hovers or focuses the track */
+      .media-track:hover,
+      .media-track:focus,
+      .media-track:active {
+        animation-play-state: paused;
+        cursor: grab;
+      }
+
+      .media-track:active {
+        cursor: grabbing;
+      }
+
+      /* smaller cards keep layout tidy on small screens */
+      @media (max-width: 640px) {
+        .media-track>div {
+          min-width: 200px;
+        }
+      }
+
+      /* maintain img-zoom behavior you already have */
+      .img-zoom {
+        transition: transform .35s ease;
+      }
+
+      .img-zoom:hover {
+        transform: scale(1.03);
+      }
+    </style>
+
+    <!-- ===== ADD THIS JS BEFORE </body> (or in your existing <script>) ===== -->
+    <script>
+      // Touch / drag support for the media track
+      (function () {
+        const track = document.querySelector('.media-track');
+        if (!track) return;
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        let rafId;
+        let manualScroll = false;
+
+        // stop auto animation briefly when user interacts (gives control)
+        function pauseAnimation() {
+          if (track) {
+            track.style.animationPlayState = 'paused';
+            manualScroll = true;
+            // restart auto-scroll after short idle
+            clearTimeout(track._idleTimeout);
+            track._idleTimeout = setTimeout(() => {
+              track.style.animationPlayState = 'running';
+              manualScroll = false;
+            }, 5000);
+          }
+        }
+
+        // Mouse drag
+        track.addEventListener('mousedown', (e) => {
+          isDown = true;
+          startX = e.pageX - track.offsetLeft;
+          // compute current translateX via computed style
+          const transform = window.getComputedStyle(track).transform;
+          // not using scrollLeft because it's transform animation; we'll use pointer movement and pause animation
+          pauseAnimation();
+          e.preventDefault();
+        });
+
+        window.addEventListener('mouseup', () => isDown = false);
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          // approximate manual movement by changing transform directly
+          // read current translateX
+          const style = window.getComputedStyle(track);
+          const matrix = new WebKitCSSMatrix(style.transform);
+          let currentX = matrix.m41 || 0;
+          // move by delta
+          const dx = e.movementX;
+          currentX += dx;
+          track.style.transform = `translateX(${currentX}px)`;
+        });
+
+        // Touch events (mobile)
+        let touchStartX = 0;
+        let lastTouchX = 0;
+        track.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          lastTouchX = touchStartX;
+          pauseAnimation();
+        }, { passive: true });
+
+        track.addEventListener('touchmove', (e) => {
+          if (e.touches.length !== 1) return;
+          const x = e.touches[0].clientX;
+          const dx = x - lastTouchX;
+          // apply small translation delta
+          const style = window.getComputedStyle(track);
+          const matrix = new WebKitCSSMatrix(style.transform);
+          const currentX = matrix.m41 || 0;
+          track.style.transform = `translateX(${currentX + dx}px)`;
+          lastTouchX = x;
+        }, { passive: true });
+
+        track.addEventListener('touchend', () => {
+          // allow animation to resume after brief idle (handled in pauseAnimation)
+        });
+
+        // Ensure keyboard users can pause with focus
+        track.addEventListener('focus', () => {
+          track.style.animationPlayState = 'paused';
+        });
+        track.addEventListener('blur', () => {
+          if (!manualScroll) track.style.animationPlayState = 'running';
+        });
+
+        // On window resize, remove direct transform so CSS animation is the source of truth again.
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            track.style.transform = '';
+          }, 250);
+        });
+
+      })();
+    </script>
+
+
+    <!-- ABOUT TABS -->
+    <section id="about" class="bg-white rounded-xl p-6 shadow-sm">
+      <div class="flex items-start justify-between">
+        <h3 class="text-xl font-semibold">About TTDF</h3>
+        <div class="text-sm text-gray-500">At a glance</div>
+      </div>
+
+      <div class="mt-4">
+        <div class="border-b">
+          <nav id="tabs" class="-mb-px flex gap-2 md:gap-4 flex-wrap text-sm">
+            <button
+              class="tab active py-3 px-3 md:px-4 border-b-2 border-[var(--ttdf-maroon)] rounded-t-md">Overview</button>
+            <button class="tab py-3 px-3 md:px-4 rounded-t-md">Timeline</button>
+            <button class="tab py-3 px-3 md:px-4 rounded-t-md">Memorandum of Association</button>
+            <button class="tab py-3 px-3 md:px-4 rounded-t-md">Code of Conduct</button>
+            <button class="tab py-3 px-3 md:px-4 rounded-t-md">Mission &amp; Vision</button>
+            <button class="tab py-3 px-3 md:px-4 rounded-t-md">Convention</button>
+          </nav>
+        </div>
+
+        <div class="mt-6 tab-panels">
+          <article class="tab-panel">
+            <h4 class="text-lg font-semibold">Overview</h4>
+            <p class="mt-2 text-gray-700">The Tripura Tourism Development Forum (TTDF) is a professional industry
+              association committed to promoting, enhancing, and sustaining the tourism sector in Tripura. Serving as a
+              collective platform of stakeholders, TTDF brings together tour operators, hoteliers, travel agents,
+              entrepreneurs, cultural organizations, and community representatives to strengthen Tripura’s position as a
+              premier destination for culture, heritage, and nature-based tourism.</p>
+          </article>
+
+          <article class="hidden tab-panel">
+            <h4 class="text-lg font-semibold">Timeline</h4>
+            <ol class="mt-3 space-y-2 text-gray-700">
+              <li><strong>2022</strong> — TTDF Founded</li>
+              <li><strong>2023</strong> — First Annual Convention</li>
+              <li><strong>2024</strong> — National collaborations & campaigns</li>
+            </ol>
+          </article>
+
+          <article class="hidden tab-panel">
+            <h4 class="text-lg font-semibold">Memorandum of Association</h4>
+            <p class="mt-2 text-gray-700">Key objectives and constitution clauses — downloadable PDF available in
+              Downloads section.</p>
+          </article>
+
+          <article class="hidden tab-panel">
+            <h4 class="text-lg font-semibold">Code of Conduct</h4>
+            <p class="mt-2 text-gray-700">Members pledge to uphold professionalism, respect, sustainability,
+              confidentiality and compliance with TTDF constitution.</p>
+          </article>
+
+          <article class="hidden tab-panel">
+            <h4 class="text-lg font-semibold">Mission &amp; Vision</h4>
+            <p class="mt-2 text-gray-700">Vision: To establish Tripura as a globally recognized tourism hub.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE BOARD -->
+    <section id="message-board" class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">Message Board</h3>
+          <div class="text-sm text-gray-500">Latest updates</div>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div class="p-4 rounded-lg border hover:shadow-md transition-shadow">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--ttdf-maroon)] to-[var(--ttdf-gold)] text-white flex items-center justify-center">
+                P</div>
+              <div>
+                <div class="flex items-center gap-3">
+                  <h4 class="font-semibold">From President's Desk</h4>
+                  <span class="text-xs text-gray-500">— Parikhit Dey</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">It gives me immense pleasure to welcome you to the Tripura Tourism
+                  Development Forum (TTDF) – a collective platform dedicated to promoting the rich cultural heritage,
+                  natural beauty, and vibrant spirit of our beloved state, Tripura...</p>
+                <div class="mt-3 text-sm">
+                  <a class="text-[var(--ttdf-maroon)] hover:underline font-medium" href="#">Read more</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-lg border hover:shadow-md transition-shadow">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--ttdf-green)] to-[var(--ttdf-teal)] text-white flex items-center justify-center">
+                G</div>
+              <div>
+                <div class="flex items-center gap-3">
+                  <h4 class="font-semibold">From General Secretary’s Desk</h4>
+                  <span class="text-xs text-gray-500">— General Secretary</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">On behalf of the Tripura Tourism Development Forum (TTDF), I
+                  extend a warm welcome to you all...</p>
+                <div class="mt-3 text-sm">
+                  <a class="text-[var(--ttdf-maroon)] hover:underline font-medium" href="#">Read more</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <aside class="bg-white rounded-xl p-6 shadow-sm">
+        <h4 class="text-md font-semibold">TTDF Managing Committee</h4>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600">
+          <li><a class="hover:underline" href="#">Present Committee</a></li>
+          <li><a class="hover:underline" href="#">Sub Committees</a></li>
+          <li><a class="hover:underline" href="#">Founder Members</a></li>
+          <li><a class="hover:underline" href="#">Previous Committee</a></li>
+        </ul>
+
+        <div class="mt-6">
+          <a class="block w-full text-center py-2 bg-[var(--ttdf-maroon)] text-white rounded-md shadow"
+            href="#committee">View Committee</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MEMBERSHIP FLOW -->
+    <section id="membership-flow" class="mt-8 bg-white rounded-xl p-6 shadow-sm">
+      <h3 class="text-lg font-semibold">Membership Flow</h3>
+      <p class="mt-2 text-sm text-gray-600">Signup → Category → Form & Documents → Acknowledgement → Track → Approve →
+        Pay → Certificate</p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-lg border text-center bg-gradient-to-tr from-white to-gray-50">
+          <div class="text-2xl font-bold text-[var(--ttdf-maroon)]">1</div>
+          <div class="mt-2 text-sm">Sign Up &amp; Choose Category</div>
+        </div>
+        <div class="p-4 rounded-lg border text-center bg-gradient-to-tr from-white to-gray-50">
+          <div class="text-2xl font-bold text-[var(--ttdf-teal)]">2</div>
+          <div class="mt-2 text-sm">Fill Form &amp; Upload Documents</div>
+        </div>
+        <div class="p-4 rounded-lg border text-center bg-gradient-to-tr from-white to-gray-50">
+          <div class="text-2xl font-bold text-[var(--ttdf-gold)]">3</div>
+          <div class="mt-2 text-sm">Acknowledgement (Unique ID / QR / PDF)</div>
+        </div>
+        <div class="p-4 rounded-lg border text-center bg-gradient-to-tr from-white to-gray-50">
+          <div class="text-2xl font-bold text-[var(--ttdf-green)]">4</div>
+          <div class="mt-2 text-sm">Track → Approve → Pay → Certificate</div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="col-span-2 p-4 rounded-lg bg-gray-50">
+          <h4 class="font-semibold">Applicant Features</h4>
+          <ul class="mt-3 list-disc pl-5 text-sm text-gray-600 space-y-2">
+            <li>Forgot username / password support</li>
+            <li>Application tracking via unique ID / QR</li>
+            <li>Online payment &amp; automated invoice</li>
+            <li>Communication at every stage</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg border">
+          <h4 class="font-semibold">Admin Dashboard</h4>
+          <p class="text-sm text-gray-600 mt-2">Dual approval workflow, edit/resubmission support, reject with reasons
+            and communication templates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERS AREA -->
+    <section id="members-area" class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">TTDF Members</h3>
+        <p class="mt-2 text-sm text-gray-600">Members list, benefits, and profile management.</p>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 border rounded-lg hover:shadow-lg transition-shadow">
+            <h4 class="font-semibold">Individual Membership</h4>
+            <p class="text-sm text-gray-600 mt-2">Annual Fee: ₹3,540</p>
+            <a class="mt-3 inline-block text-sm text-[var(--ttdf-maroon)] hover:underline" href="#">Apply</a>
+          </div>
+
+          <div class="p-4 border rounded-lg hover:shadow-lg transition-shadow">
+            <h4 class="font-semibold">Corporate Membership</h4>
+            <p class="text-sm text-gray-600 mt-2">Annual Fee: ₹10,000</p>
+            <a class="mt-3 inline-block text-sm text-[var(--ttdf-maroon)] hover:underline" href="#">Apply</a>
+          </div>
+
+          <div class="p-4 border rounded-lg hover:shadow-lg transition-shadow">
+            <h4 class="font-semibold">Associate Membership</h4>
+            <p class="text-sm text-gray-600 mt-2">Annual Fee: ₹5,000</p>
+            <a class="mt-3 inline-block text-sm text-[var(--ttdf-maroon)] hover:underline" href="#">Apply</a>
+          </div>
+
+          <div class="p-4 border rounded-lg hover:shadow-lg transition-shadow">
+            <h4 class="font-semibold">Institutional Membership</h4>
+            <p class="text-sm text-gray-600 mt-2">Annual Fee: ₹15,000</p>
+            <a class="mt-3 inline-block text-sm text-[var(--ttdf-maroon)] hover:underline" href="#">Apply</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="bg-white rounded-xl p-6 shadow-sm">
+        <h4 class="text-md font-semibold">Member Benefits</h4>
+        <ul class="mt-4 text-sm text-gray-600 space-y-2">
+          <li>Networking &amp; Referrals</li>
+          <li>Promotional Opportunities</li>
+          <li>Training &amp; FAM Tours</li>
+          <li>Priority at events</li>
+        </ul>
+        <div class="mt-4">
+          <a class="block text-center py-2 bg-[var(--ttdf-gold)] text-white rounded-md shadow" href="#">View
+            Directory</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- GUIDELINES / EVENTS / MEDIA -->
+    <section id="guidelines" class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm">
+        <h4 class="font-semibold">Guidelines &amp; Knowledge Centre</h4>
+        <ul class="mt-3 text-sm text-gray-600 space-y-2">
+          <li>MoT Guidelines</li>
+          <li>Tripura Tourism Guidelines</li>
+          <li>Policy Documents</li>
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-sm">
+        <h4 class="font-semibold">Useful Information</h4>
+        <ul class="mt-3 text-sm text-gray-600 space-y-2">
+          <li>Magazine</li>
+          <li>Newsletter</li>
+          <li>Notices &amp; Circulars</li>
+          <li>Organisations supported by TTDF</li>
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-sm">
+        <h4 class="font-semibold">Activities &amp; Events</h4>
+        <ul class="mt-3 text-sm text-gray-600 space-y-2">
+          <li>Workshops &amp; FAM Tours</li>
+          <li>Social Causes</li>
+          <li>Tourism Events &amp; Fairs</li>
+        </ul>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 bg-white border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h5 class="font-semibold">Explore TTDF</h5>
+        <ul class="mt-3 text-sm text-gray-600 space-y-2">
+          <li><a class="hover:underline" href="#">Overview</a></li>
+          <li><a class="hover:underline" href="#">Timeline</a></li>
+          <li><a class="hover:underline" href="#">MoA</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">Executive Council</h5>
+        <ul class="mt-3 text-sm text-gray-600 space-y-2">
+          <li><a class="hover:underline" href="#">President &amp; Office Bearers</a></li>
+          <li><a class="hover:underline" href="#">Sub-Committees</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">For Members</h5>
+        <ul class="mt-3 text-sm text-gray-600 space-y-2">
+          <li><a class="hover:underline" href="#">Member List</a></li>
+          <li><a class="hover:underline" href="#">Membership Benefits</a></li>
+          <li><a class="hover:underline" href="#">Become a Member</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">Contact</h5>
+        <p class="mt-3 text-sm text-gray-600">TTDF Secretariat<br />Tripura</p>
+        <div class="mt-3 text-sm">
+          <a class="inline-block mr-2" href="#">Privacy</a>
+          <a class="inline-block" href="#">T&amp;C</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-gray-500">© TTDF — Tripura Tourism Development
+        Forum</div>
+    </div>
+  </footer>
+
+  <!-- SIMPLE JS: Tabs + Mobile Menu -->
+  <script>
+    // Tabs
+    document.querySelectorAll('#tabs .tab').forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('border-[var(--ttdf-maroon)]', 'active'));
+        btn.classList.add('border-[var(--ttdf-maroon)]', 'active');
+
+        document.querySelectorAll('.tab-panel').forEach((p, i) => {
+          p.classList.toggle('hidden', i !== idx);
+        });
+      });
+    });
+
+    // Mobile offcanvas menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+
+    function openMobile() {
+      mobileMenu.style.transform = 'translateY(0%)';
+      mobileMenu.classList.remove('pointer-events-none');
+      mobileBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeMobile() {
+      mobileMenu.style.transform = 'translateY(100%)';
+      mobileMenu.classList.add('pointer-events-none');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileBtn.addEventListener('click', openMobile);
+    if (mobileClose) mobileClose.addEventListener('click', closeMobile);
+    if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobile);
+
+    // Initialize menu closed
+    closeMobile();
+  </script>
+</body>
+
+</html>
